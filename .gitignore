@@ -22,6 +22,8 @@ dist/
 smoke_out.txt
 smoke_debug.log
 selftest.json
+build_log.txt
+_exe_shot.ps1
 *.log
 test_output/
 .coverage
