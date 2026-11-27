@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 
 import markdown_studio as ms
+from PySide6.QtGui import QTextCursor
 
 PNG_BYTES = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAM0lEQVR42mNkYPhfz0AEYBxVSF+F"
@@ -237,6 +238,38 @@ def test_unsaved_changes_save_button_saves_file(qapp, tmp_path: Path, monkeypatc
         assert target.read_text(encoding="utf-8") == "# Save me\n"
         assert not window.editor.document().isModified()
         assert window.current_path == target
+    finally:
+        window._closing_ok = True
+        window.close()
+
+
+def test_bold_italic_wrapping(qapp, tmp_path: Path):
+    window = ms.MainWindow(ms.Settings(tmp_path / "settings.json"))
+    try:
+        window.editor.setPlainText("hello world")
+        cursor = window.editor.textCursor()
+        cursor.setPosition(0)
+        cursor.setPosition(5, QTextCursor.KeepAnchor)
+        window.editor.setTextCursor(cursor)
+
+        window.wrap_selection("**")
+        assert window.editor.toPlainText() == "**hello** world"
+
+        # Selecting the wrapped text and wrapping again unwraps it.
+        cursor = window.editor.textCursor()
+        cursor.setPosition(0)
+        cursor.setPosition(9, QTextCursor.KeepAnchor)
+        window.editor.setTextCursor(cursor)
+        window.wrap_selection("**")
+        assert window.editor.toPlainText() == "hello world"
+
+        # No selection: insert markers and leave the cursor inside them.
+        cursor = window.editor.textCursor()
+        cursor.setPosition(0)
+        window.editor.setTextCursor(cursor)
+        window.wrap_selection("*")
+        assert window.editor.toPlainText() == "**hello world"
+        assert window.editor.textCursor().position() == 1
     finally:
         window._closing_ok = True
         window.close()

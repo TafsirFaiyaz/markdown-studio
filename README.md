@@ -65,11 +65,11 @@ python -m pytest test_app.py -v
 python smoke_gui.py
 ```
 
-The suite covers Markdown → HTML conversion, standalone HTML embedding (CSS + base64 images), PDF export (valid file, page count, extractable text, page size), output-name collisions, settings round-trip, and the unsaved-changes prompt. `smoke_gui.py` launches the real window, checks the rendered preview and a relative image, verifies that typing updates the preview within the debounce window, then closes it.
+The suite covers Markdown → HTML conversion, the automatic table of contents, standalone HTML embedding (CSS + base64 images), PDF export (valid file, page count, extractable text, page size), output-name collisions, settings round-trip, the unsaved-changes prompt, bold/italic wrapping, and toolbar/shortcut wiring. `smoke_gui.py` launches the real window, checks the rendered preview and a relative image, verifies that typing updates the preview within the debounce window, then closes it.
 
 ```
-14 passed
-SMOKE: PASS (preview updated 226 ms after the keystroke)
+15 passed in 4.72s
+SMOKE: PASS (preview updated 225 ms after the keystroke)
 ```
 
 ## Build the exe
